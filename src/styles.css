@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+/* Subtle background grain without extra assets */
+.bg-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* "Live" animated background layer */
+.bg-grain::before {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(800px 500px at 15% 10%, rgba(52, 211, 153, 0.18), transparent 50%),
+    radial-gradient(700px 500px at 85% 15%, rgba(34, 211, 238, 0.14), transparent 50%),
+    radial-gradient(900px 600px at 50% 90%, rgba(251, 191, 36, 0.1), transparent 55%),
+    radial-gradient(400px 400px at 70% 50%, rgba(236, 72, 153, 0.06), transparent 50%);
+  filter: blur(3px);
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  animation: plateshare-bg-drift 14s ease-in-out infinite;
+}
+
+@keyframes plateshare-bg-drift {
+  0%, 100% {
+    transform: translate3d(-3%, -2%, 0) scale(1.03);
+  }
+  33% {
+    transform: translate3d(2%, 3%, 0) scale(1.05);
+  }
+  66% {
+    transform: translate3d(3%, -1%, 0) scale(1.04);
+  }
+}
+
+/* Keep app content above the animated layer */
+.bg-grain > * {
+  position: relative;
+  z-index: 1;
+}
+

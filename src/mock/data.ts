@@ -1,0 +1,188 @@
+import type {
+  DonationListing,
+  FoodListing,
+  Reservation,
+  Restaurant,
+  User,
+} from '@/types';
+
+const now = Date.now();
+const iso = (msFromNow: number) => new Date(now + msFromNow).toISOString();
+
+export const users: User[] = [
+  { id: 'u_consumer_1', role: 'consumer', name: 'Rahul Sharma' },
+  { id: 'u_restaurant_1', role: 'restaurant', name: 'Sarang Restaurant (Owner)' },
+  { id: 'u_ngo_1', role: 'ngo', name: 'Jabalpur Food Bank' },
+];
+
+export const restaurants: Restaurant[] = [
+  {
+    id: 'r_1',
+    name: 'Sarang Restaurant',
+    address: 'Civil Lines, Jabalpur, Madhya Pradesh',
+    location: { lat: 23.1767, lng: 79.9487 },
+    phone: '+91 9876543210',
+    rating: 4.5,
+    ratingCount: 128,
+  },
+  {
+    id: 'r_2',
+    name: 'Wright Town Cafe',
+    address: 'Wright Town, Jabalpur, MP',
+    location: { lat: 23.1892, lng: 79.9512 },
+    phone: '+91 9123456789',
+    rating: 4.2,
+    ratingCount: 86,
+  },
+  {
+    id: 'r_3',
+    name: 'Russel Chowk Bakery',
+    address: 'Russell Chowk, Jabalpur, MP',
+    location: { lat: 23.1745, lng: 79.9423 },
+    phone: '+91 8987654321',
+    rating: 4.7,
+    ratingCount: 210,
+  },
+];
+
+export const foodListingsSeed: FoodListing[] = [
+  {
+    id: 'l_1',
+    restaurantId: 'r_3',
+    foodName: 'Assorted Croissant Box (6)',
+    category: 'Bakery',
+    quantity: 8,
+    discountedPrice: 149,
+    originalPrice: 299,
+    expiryAt: iso(2.5 * 60 * 60 * 1000),
+    pickupAddress: 'Russell Chowk, Jabalpur, MP',
+    pickupLocation: { lat: 23.1745, lng: 79.9423 },
+    createdAt: iso(-20 * 60 * 1000),
+    status: 'available',
+    reservationsCount: 3,
+  },
+  {
+    id: 'l_2',
+    restaurantId: 'r_1',
+    foodName: 'Veg Pasta (2 portions)',
+    category: 'Prepared Meals',
+    quantity: 4,
+    discountedPrice: 179,
+    originalPrice: 349,
+    expiryAt: iso(55 * 60 * 1000),
+    pickupAddress: 'Civil Lines, Jabalpur, MP',
+    pickupLocation: { lat: 23.1767, lng: 79.9487 },
+    createdAt: iso(-35 * 60 * 1000),
+    status: 'available',
+    reservationsCount: 1,
+  },
+  {
+    id: 'l_3',
+    restaurantId: 'r_2',
+    foodName: 'Mixed Produce Bundle',
+    category: 'Produce',
+    quantity: 10,
+    discountedPrice: 99,
+    originalPrice: 199,
+    expiryAt: iso(6 * 60 * 60 * 1000),
+    pickupAddress: 'Wright Town, Jabalpur, MP',
+    pickupLocation: { lat: 23.1892, lng: 79.9512 },
+    createdAt: iso(-50 * 60 * 1000),
+    status: 'available',
+    reservationsCount: 6,
+  },
+  {
+    id: 'l_4',
+    restaurantId: 'r_1',
+    foodName: 'Soup & Bread Combo',
+    category: 'Prepared Meals',
+    quantity: 0,
+    discountedPrice: 129,
+    originalPrice: 249,
+    expiryAt: iso(1.25 * 60 * 60 * 1000),
+    pickupAddress: 'Civil Lines, Jabalpur, MP',
+    pickupLocation: { lat: 23.1767, lng: 79.9487 },
+    createdAt: iso(-2 * 60 * 60 * 1000),
+    status: 'sold_out',
+    reservationsCount: 9,
+  },
+  {
+    id: 'l_5',
+    restaurantId: 'r_3',
+    foodName: 'Pav Bhaji (2 plates)',
+    category: 'Prepared Meals',
+    quantity: 5,
+    discountedPrice: 79,
+    originalPrice: 149,
+    expiryAt: iso(1.5 * 60 * 60 * 1000),
+    pickupAddress: 'Russell Chowk, Jabalpur, MP',
+    pickupLocation: { lat: 23.1752, lng: 79.9418 },
+    createdAt: iso(-15 * 60 * 1000),
+    status: 'available',
+    reservationsCount: 0,
+  },
+  {
+    id: 'l_6',
+    restaurantId: 'r_2',
+    foodName: 'Fresh Fruit Bowl',
+    category: 'Produce',
+    quantity: 7,
+    discountedPrice: 129,
+    originalPrice: 249,
+    expiryAt: iso(4 * 60 * 60 * 1000),
+    pickupAddress: 'Wright Town, Jabalpur, MP',
+    pickupLocation: { lat: 23.1881, lng: 79.9521 },
+    createdAt: iso(-40 * 60 * 1000),
+    status: 'available',
+    reservationsCount: 2,
+  },
+];
+
+export const reservationsSeed: Reservation[] = [
+  {
+    id: 'res_1001',
+    listingId: 'l_2',
+    userId: 'u_consumer_1',
+    quantityReserved: 1,
+    pickupWindowStart: iso(10 * 60 * 1000),
+    pickupWindowEnd: iso(10 * 60 * 1000 + 60 * 60 * 1000),
+    status: 'confirmed',
+    timeline: [{ status: 'confirmed', at: iso(-3 * 60 * 1000) }],
+    contactPhone: restaurants.find((r) => r.id === 'r_1')?.phone,
+    chatHint: 'Call if running late. Ask at the counter.',
+  },
+];
+
+export const donationListingsSeed: DonationListing[] = [
+  {
+    id: 'd_1',
+    restaurantId: 'r_2',
+    description: 'Bread + packaged salads',
+    quantityKg: 12,
+    expiryAt: iso(3 * 60 * 60 * 1000),
+    pickupAddress: 'Wright Town, Jabalpur, MP',
+    pickupLocation: { lat: 23.1892, lng: 79.9512 },
+    status: 'available',
+    createdAt: iso(-25 * 60 * 1000),
+  },
+  {
+    id: 'd_2',
+    restaurantId: 'r_1',
+    description: 'Prepared meal trays (vegetarian)',
+    quantityKg: 18,
+    expiryAt: iso(80 * 60 * 1000),
+    pickupAddress: 'Civil Lines, Jabalpur, MP',
+    pickupLocation: { lat: 23.1767, lng: 79.9487 },
+    status: 'available',
+    createdAt: iso(-45 * 60 * 1000),
+  },
+];
+
+export const impactSeed = {
+  totalMealsSaved: 18420,
+  totalCo2ReducedKg: 51280,
+  totalDonationsMade: 3920,
+  totalWasteReducedKg: 27110,
+  totalMoneySaved: 128540,
+};
+
